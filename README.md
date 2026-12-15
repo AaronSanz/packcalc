@@ -27,7 +27,7 @@ Calculadora educativa de consumo y coste de film estirable. Datos de ejemplo fic
 Se ha utilizado ChatGPT como herramienta de apoyo para orientar el diseño de bocetos y obtener una propuesta inicial de código HTML, CSS y JavaScript, que he revisado, adaptado y completado. También me ha servido de apoyo para documentar la fórmula y preparar las instrucciones y pruebas.
 
 ## Funcionamiento
-Abre `index.html` con Live Server (VS Code) o desde la URL pública. No hay dependencias, backend ni claves de API.
+
 1. Selecciona el espesor e introduce ancho, preestiro, longitud aplicada, precio y número de palets. Pulsa Calcular consumo.
 2. Añade el resultado a la comparativa; escribe un término en el buscador o elimina filas. Los escenarios no se guardan tras recargar.
 3. Activa el modo oscuro y colapsa el menú o la explicación. El menú resalta la sección seleccionada.
