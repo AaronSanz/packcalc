@@ -83,35 +83,6 @@ Prevención de errores en los datos introducidos.
 
 ![Validación](assets/capturas/08-validacion.png)
 
-### Calculadora de escritorio
-![Formulario y resultados](assets/capturas/01-escritorio.png)
-
-### Filtro dinámico y modo oscuro
-![Filtro dinámico](assets/capturas/02-filtro-oscuro.png)
-
-### Gestión de fallos de red (prueba controlada)
-![Error API simulado](assets/capturas/03-api-error.png)
-
-### Versión móvil
-![Versión móvil](assets/capturas/04-movil.png)
-
-### Consulta externa real
-PENDIENTE: realizar la consulta en Vercel y añadir una captura propia de una respuesta correcta, por ejemplo `assets/capturas/05-api-real.png`.
-
-## Pruebas a realizar antes de entregar
-| Prueba | Resultado esperado |
-|---|---|
-| 23 µm, 500 mm, 200 %, 60 m, 2,20 €/kg, 10.000 palets | 211,6 g; 0,47 €/palet; 4.655,20 €/año; 66,7 % |
-| Cambiar preestiro a 0 % y calcular | 634,8 g |
-| Introducir preestiro negativo | Botón Calcular deshabilitado y aviso de validación |
-| Buscar `12 µm` | Solo el ejemplo Film fino (antes de añadir otros) |
-| Añadir y eliminar escenario | Tabla actualizada sin recarga |
-| Cambiar tema y plegar menú/ayuda | Controles responden sin recarga |
-| Seleccionar USD y consultar | Fecha, tipo de cambio e importe convertido |
-| Desconectar red o bloquear API y consultar | Mensaje de error y botón recuperado |
-| Vista móvil 390 px | No hay desplazamiento horizontal de la página (solo dentro de la tabla) |
-| Abrir URL pública en incógnito | Web accesible sin cuenta y recursos correctos |
-
 Se han realizado pruebas de funcionamiento en el entorno
 local y en el despliegue público de Vercel.
 
