@@ -65,3 +65,20 @@ function renderScenarios() {
 $('search').addEventListener('input',renderScenarios);
 $('save').addEventListener('click',()=>{if(!current || !form.checkValidity())return;scenarios.push({...current,id:nextId,name:`Simulación ${nextId}`});nextId++;$('search').value='';renderScenarios();status('form-status','Escenario añadido a la comparativa.','success');});
 calculate();renderScenarios();
+// 3. Controles de interfaz y accesibilidad.
+function togglePanel(buttonId, panelId, openText, closedText) {
+  const button=$(buttonId), panel=$(panelId);
+  button.addEventListener('click',()=>{panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));button.textContent=panel.hidden?closedText:openText;});
+}
+togglePanel('menu-toggle','navigation','Ocultar menú','Mostrar menú');
+togglePanel('help-toggle','help-body','Ocultar explicación','Mostrar explicación');
+$('theme').addEventListener('click',()=>{
+  const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('theme').setAttribute('aria-pressed',String(dark));$('theme').textContent=dark?'Modo claro':'Modo oscuro';
+});
+const links=[...document.querySelectorAll('nav a')];
+function activeLink(id){for(const link of links){if(link.hash===`#${id}`)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}}
+for(const link of links)link.addEventListener('click',()=>activeLink(link.hash.slice(1)));
+window.addEventListener('hashchange',()=>activeLink(location.hash.slice(1)||'calculadora'));
+if(location.hash)activeLink(location.hash.slice(1));
