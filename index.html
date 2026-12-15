@@ -1,2 +1,59 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>PackCalc</title></head><body><h1>PackCalc</h1><p>Proyecto en planificación.</p></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculadora educativa de consumo y coste de film estirable para palets.">
+  <title>PackCalc | Calculadora de embalaje</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#calculadora">Saltar al contenido</a>
+  <header class="top">
+    <a class="brand" href="#calculadora"><img src="assets/logo.svg" alt="Logotipo PackCalc" width="48" height="48"><span>PackCalc<small>Embalaje eficiente</small></span></a>
+    <div class="toolbar"><button id="theme" type="button" aria-pressed="false">Modo oscuro</button><button id="menu-toggle" type="button" aria-controls="navigation" aria-expanded="true">Ocultar menú</button></div>
+  </header>
+  <nav id="navigation" aria-label="Navegación principal"><a href="#calculadora" aria-current="location">Calculadora</a><a href="#comparativa">Comparativa</a><a href="#divisas">Divisas</a><a href="#ayuda">Ayuda</a></nav>
+  <main>
+    <section id="calculadora" class="section">
+      <p class="eyebrow">01 / SIMULACIÓN</p><h1>Calculadora de embalaje</h1><p>Estima el material necesario para envolver un palet y compara alternativas con datos de ejemplo.</p>
+      <div class="calc-grid">
+        <form id="film-form" class="panel">
+          <h2>Datos del film</h2>
+          <div class="fields">
+            <div class="field"><label for="micras">Espesor (µm)</label><select id="micras" required><option>10</option><option>12</option><option>15</option><option>17</option><option>20</option><option selected>23</option><option>35</option></select></div>
+            <div class="field"><label for="ancho">Ancho de bobina (mm)</label><input id="ancho" type="number" min="50" max="2000" step="1" value="500" required></div>
+            <div class="field"><label for="preestiro">Preestiro (%)</label><input id="preestiro" type="number" min="0" max="400" step="1" value="200" required></div>
+            <div class="field"><label for="metros">Longitud aplicada (m)</label><input id="metros" type="number" min="0.1" max="1000" step="0.1" value="60" required></div>
+            <div class="field"><label for="precio">Precio (€/kg)</label><input id="precio" type="number" min="0.01" max="100" step="0.01" value="2.20" required></div>
+            <div class="field"><label for="palets">Palets al año</label><input id="palets" type="number" min="1" max="10000000" step="1" value="10000" required></div>
+          </div>
+          <p id="form-status" class="status" role="status">Introduce los datos y calcula.</p>
+          <button class="primary" type="submit" id="calculate">Calcular consumo</button>
+          <button type="button" id="save">Añadir a comparativa</button>
+        </form>
+        <article class="panel results" aria-labelledby="result-title">
+          <h2 id="result-title">Resultados estimados</h2>
+          <div class="metrics" aria-live="polite"><div><span>Film por palet</span><strong id="grams">—</strong></div><div><span>Coste por palet</span><strong id="cost">—</strong></div><div><span>Coste anual</span><strong id="annual">—</strong></div><div><span>Ahorro teórico frente a 0 %</span><strong id="saving">—</strong></div></div>
+          <p class="muted">Densidad teórica: 0,92 g/cm³. No contempla pérdidas, solapes ni estrechamiento del film.</p>
+        </article>
+      </div>
+    </section>
+    <section id="comparativa" class="section panel">
+      <p class="eyebrow">02 / ESCENARIOS</p><h2>Comparativa de films</h2><p>Filtra los escenarios de ejemplo o añade tus propios cálculos durante la sesión.</p>
+      <div class="field"><label for="search">Buscar por nombre, micras o preestiro</label><input type="search" id="search" placeholder="Ej. 12 µm"></div>
+      <p id="filter-status" class="status" role="status"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de escenarios"><table><caption>Consumos y costes estimados por palet</caption><thead><tr><th scope="col">Escenario</th><th scope="col">Espesor</th><th scope="col">Preestiro</th><th scope="col">Film</th><th scope="col">Coste</th><th scope="col">Acción</th></tr></thead><tbody id="scenario-body"></tbody></table></div>
+    </section>
+    <section id="divisas" class="section panel">
+      <p class="eyebrow">03 / API EXTERNA</p><h2>Conversión de divisas</h2><p>Convierte el coste calculado por palet a otra moneda usando el último tipo de cambio publicado por Frankfurter.</p>
+      <div class="currency-controls"><div class="field"><label for="currency">Moneda de destino</label><select id="currency"><option value="USD">USD - Dólar estadounidense</option><option value="GBP">GBP - Libra esterlina</option><option value="CHF">CHF - Franco suizo</option></select></div><button id="convert" type="button" class="primary">Consultar tipo de cambio</button></div>
+      <p id="api-status" class="status" role="status">Todavía no se ha consultado la API.</p><output id="converted" aria-live="polite"></output><p class="muted">Tipos de referencia, no cotizaciones intradía. Fuente: <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>.</p>
+    </section>
+    <section id="ayuda" class="section panel"><p class="eyebrow">04 / METODOLOGÍA</p><h2>Cómo se calcula</h2><button id="help-toggle" type="button" aria-expanded="true" aria-controls="help-body">Ocultar explicación</button><div id="help-body"><h3>Fórmula de consumo</h3><p>Longitud original = longitud aplicada / (1 + preestiro / 100).</p><p>Gramos = longitud original (m) × ancho (m) × espesor (µm) × 0,92.</p><p>Coste por palet = gramos / 1.000 × precio por kg.</p><p>El ahorro compara la misma longitud aplicada con un escenario sin preestiro. Es un cálculo teórico, no una garantía de estabilidad de la carga.</p></div></section>
+  </main>
+  <footer><p>PackCalc · Proyecto académico M04 ENDTERM · Datos de ejemplo ficticios.</p></footer>
+</body>
+</html>
