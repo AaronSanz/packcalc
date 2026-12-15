@@ -82,3 +82,26 @@ function activeLink(id){for(const link of links){if(link.hash===`#${id}`)link.se
 for(const link of links)link.addEventListener('click',()=>activeLink(link.hash.slice(1)));
 window.addEventListener('hashchange',()=>activeLink(location.hash.slice(1)||'calculadora'));
 if(location.hash)activeLink(location.hash.slice(1));
+// 4. API publica: peticion asincrona y estados de carga/error.
+let requestId=0;
+$('currency').addEventListener('change',()=>{requestId++;$('convert').disabled=false;$('converted').textContent='';status('api-status','Moneda modificada. Pulsa Consultar tipo de cambio.');});
+form.addEventListener('submit',()=>{requestId++;$('convert').disabled=false;});
+$('convert').addEventListener('click',async()=>{
+  if(!current)return;
+  const currency=$('currency').value;
+  const cost=current.cost;
+  const id=++requestId;
+  $('convert').disabled=true;$('converted').textContent='';status('api-status','Consultando tipos de cambio…');
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),10000);
+  try {
+    const response=await fetch(`https://api.frankfurter.dev/v2/rate/eur/${currency.toLowerCase()}`,{signal:controller.signal});
+    if(!response.ok)throw new Error(`HTTP ${response.status}`);
+    const data=await response.json();
+    if(!Number.isFinite(data.rate)||data.rate<=0||typeof data.date!=='string')throw new Error('Respuesta inválida');
+    if(id!==requestId)return;
+    $('converted').textContent=`${money(cost)} = ${money(cost*data.rate,currency)}`;
+    status('api-status',`Tipo de referencia del ${data.date}: 1 EUR = ${number(data.rate,4)} ${currency}.`,'success');
+  } catch(error) {
+    if(id===requestId)status('api-status','No se ha podido obtener el tipo de cambio. Comprueba Internet e inténtalo de nuevo.','error');
+  } finally {clearTimeout(timeout);if(id===requestId)$('convert').disabled=false;}
+});
