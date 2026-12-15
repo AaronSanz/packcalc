@@ -1,5 +1,6 @@
 # PackCalc
 Calculadora educativa de consumo y coste de film estirable. Datos de ejemplo ficticios.
+**Aplicación web:** [Acceder a PackCalc](https://packcalc-six.vercel.app/)
 
 ## Planificación
 | Requisito | Decisión |
@@ -15,7 +16,7 @@ Calculadora educativa de consumo y coste de film estirable. Datos de ejemplo fic
 | Tipografía principal | Segoe UI, sans-serif; H1 2rem, H2 1.5rem, H3 1.125rem |
 | Tipografía secundaria | Segoe UI, sans-serif; 1rem |
 | Repositorio GitHub | https://github.com/AaronSanz/packcalc |
-| Despliegue Vercel | PENDIENTE: introducir URL pública real |
+| Despliegue Vercel | https://packcalc-six.vercel.app/ |
 
 ## Bocetos previos
 ![Boceto móvil](assets/boceto-mobile.png)
@@ -111,8 +112,9 @@ PENDIENTE: realizar la consulta en Vercel y añadir una captura propia de una re
 | Vista móvil 390 px | No hay desplazamiento horizontal de la página (solo dentro de la tabla) |
 | Abrir URL pública en incógnito | Web accesible sin cuenta y recursos correctos |
 
-Se han realizado pruebas de cálculo, comparativas, modo oscuro,
-conexión real a la API y gestión de errores de red.
+Se han realizado pruebas de funcionamiento en el entorno
+local y en el despliegue público de Vercel.
 
-Se han incorporado capturas de las pruebas de funcionamiento.
-Queda pendiente la comprobación del despliegue público en Vercel.
+Se ha comprobado el funcionamiento de los cálculos,
+la comparativa, el buscador, el modo oscuro, el diseño
+responsive y la conexión a la API externa.
